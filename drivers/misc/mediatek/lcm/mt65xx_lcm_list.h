@@ -246,6 +246,8 @@ extern struct LCM_DRIVER nt35695B_fhd_dsi_cmd_truly_rt5081_720p_lcm_drv;
 extern struct LCM_DRIVER nt35695B_fhd_dsi_cmd_truly_rt5081_qhd_lcm_drv;
 extern struct LCM_DRIVER nt35510_dsi_cmd_lcm_drv;
 extern struct LCM_DRIVER rm69032_dsi_cmd_lcm_drv;
+extern struct LCM_DRIVER st7789v_qvga_spi_demo_helitai_vq288_lcm_drv;
+extern struct LCM_DRIVER gc9307p_qvga_spi_cmd_lcm_drv;
 extern struct LCM_DRIVER st7789h2_dbi_lcm_drv;
 extern struct LCM_DRIVER ek79007_wsvgalnl_dsi_vdo_lcm_drv;
 extern struct LCM_DRIVER cm_n070ice_dsi_vdo_mt8173_lcm_drv;

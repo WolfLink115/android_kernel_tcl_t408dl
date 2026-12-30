@@ -14,6 +14,8 @@
 # drivers/video/mtk/Makefile
 #
 
+obj-$(CONFIG_LCD_SPI_SURPPORT) += lcd_spi.o
+
 obj-$(CONFIG_MTK_FB) += mtkfb_console.o		\
 			disp_assert_layer.o	\
 			mtkfb.o			\

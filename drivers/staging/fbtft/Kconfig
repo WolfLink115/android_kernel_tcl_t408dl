@@ -214,3 +214,12 @@ config FB_FLEX
 config FB_TFT_FBTFT_DEVICE
 	tristate "Module to for adding FBTFT devices"
 	depends on FB_TFT
+
+config FB_TFT_ST7735S
+	tristate "FB driver for the ST7735S LCD Controller"
+	depends on FB_TFT
+	help
+	  Framebuffer support for the ST7735S-family 128x128 sub-LCD
+	  (cover display) of the TCL T408DL. Reconstructed from
+	  shipping-binary evidence; selects among the ST7735S:TDT,
+	  ST7735S:TXD and GC9104P:COE panel variants via two id-gpios.

@@ -11,6 +11,17 @@ menuconfig MTK_FB
 	  If you want to use MediaTek(R) frame buffer diver, please make sure it is Y in xxx_defconfig.mk.
 	  If unsure, set N in xxx_defconfig.mk.
 
+config LCD_SPI_SURPPORT
+	bool "TCL MT6739 QVGA LCD SPI transport"
+	depends on MACH_MT6739 && MTK_FB && MTK_LCM
+	depends on SPI_MASTER && PINCTRL && OF_GPIO && OF_IRQ
+	help
+	  Enable the lcd_spi command and frame transport for the 240x320
+	  ST7789V and GC9307P panels. The spelling matches the TCL config.
+	  Requires the corresponding SPI device, WRX GPIO and TE interrupt.
+	  This copies complete fbdev pans to the main LCD. The independent
+	  ST7735S exterior display uses FBTFT and does not need this option.
+
 config MTK_VIDEOX
 	bool "enable medietak display driver"
 	default n

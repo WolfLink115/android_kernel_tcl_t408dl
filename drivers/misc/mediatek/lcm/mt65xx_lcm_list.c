@@ -976,6 +976,12 @@ struct LCM_DRIVER *lcm_driver_list[] = {
 #if defined(RM69032_DSI_CMD)
 	&rm69032_dsi_cmd_lcm_drv,
 #endif
+#if defined(ST7789V_QVGA_SPI_DEMO_HELITAI_VQ288)
+	&st7789v_qvga_spi_demo_helitai_vq288_lcm_drv,
+#endif
+#if defined(GC9307P_QVGA_SPI_CMD)
+	&gc9307p_qvga_spi_cmd_lcm_drv,
+#endif
 
 #if defined(ST7789H2_DBI)
 	&st7789h2_dbi_lcm_drv,

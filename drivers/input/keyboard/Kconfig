@@ -427,6 +427,12 @@ config KEYBOARD_MPR121
 	  To compile this driver as a module, choose M here: the
 	  module will be called mpr121_touchkey.
 
+config KEYBOARD_SN7326
+	tristate "SI-EN SN7326 keypad for TCL T408DL"
+	depends on I2C && OF_GPIO && PINCTRL
+	help
+	  Enable the SN7326 I2C keypad found on the TCL T408DL.
+
 config KEYBOARD_SNVS_PWRKEY
 	tristate "IMX SNVS Power Key Driver"
 	depends on SOC_IMX6SX

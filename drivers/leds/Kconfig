@@ -94,6 +94,13 @@ config LEDS_CPCAP
 	  This option enables support for LEDs offered by Motorola's
 	  CPCAP PMIC.
 
+config LEDS_AW2027
+	tristate "Awinic AW2027 lighting on TCL Gflip6_TF"
+	depends on LEDS_CLASS && I2C
+	help
+	  Enable manual brightness for the button and exterior backlights
+	  on the TCL Gflip6_TF. The driver uses the board's AW2027 binding.
+
 config LEDS_LM3530
 	tristate "LCD Backlight driver for LM3530"
 	depends on LEDS_CLASS

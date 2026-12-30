@@ -2509,7 +2509,7 @@ TODO: FIXME
 static inline void handle_mon_mode_isr(struct eem_det *det)
 {
 	unsigned int i, verr = 0;
-	#if defined(CONFIG_THERMAL) && !defined(EARLY_PORTING_THERMAL)
+	#if defined(CONFIG_THERMAL) && !defined(EARLY_PORTING_THERMAL) && defined(CONFIG_EEM_AEE_RR_REC)
 	unsigned long long temp_long;
 	unsigned long long temp_cur = (unsigned long long)aee_rr_curr_ptp_temp();
 	#endif

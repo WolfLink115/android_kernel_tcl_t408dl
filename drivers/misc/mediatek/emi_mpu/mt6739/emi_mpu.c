@@ -143,7 +143,7 @@ static void __clear_emi_mpu_vio(void)
 
 static int mpu_check_violation(void)
 {
-	u32 dbg_s, dbg_t, dbg_t_2nd, err;
+	u32 dbg_s, dbg_t, dbg_t_2nd;
 	u32 master_ID, domain_ID, wr_vio, wr_oo_vio;
 	s32 region;
 	const char *master_name;
@@ -192,6 +192,7 @@ static int mpu_check_violation(void)
 		if (((master_ID & 0x7) == MASTER_MDMCU) || ((master_ID & 0x7) == MASTER_MDDMA)) {
 			char str[60] = "0";
 			char *pstr = str;
+			u32 err;
 
 			err = sprintf(pstr, "EMI_MPUS = 0x%x, ADDR = 0x%llx", dbg_s, vio_addr);
 

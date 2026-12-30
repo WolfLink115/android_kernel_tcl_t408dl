@@ -37,6 +37,9 @@
 #include "disp_drv_log.h"
 #include "disp_lcm.h"
 #include "mtkfb.h"
+#ifdef CONFIG_LCD_SPI_SURPPORT
+#include "lcd_spi.h"
+#endif
 #include "mtkfb_console.h"
 #include "mtkfb_fence.h"
 #include "mtkfb_info.h"
@@ -584,6 +587,48 @@ static int _overlay_info_convert(struct fb_overlay_layer *src, struct OVL_CONFIG
 }
 #endif
 
+#ifdef CONFIG_LCD_SPI_SURPPORT
+/*
+ * Snapshot only a complete, mapped page. SPI submission is synchronous
+ * through conversion, then the TE worker owns the packed copy.
+ */
+static void mtkfb_spi_pan(struct fb_info *info, struct fb_var_screeninfo *var,
+			  unsigned int pitch, unsigned int fmt)
+{
+	size_t stride = info->fix.line_length;
+	size_t bytes, offset;
+	void *frame;
+	int ret;
+
+	if (!info->screen_base || var->xoffset || pitch < LCD_SPI_WIDTH ||
+	    pitch > UINT_MAX / LCD_SPI_HEIGHT / 4 ||
+	    var->xres != LCD_SPI_WIDTH || var->yres != LCD_SPI_HEIGHT ||
+	    var->xres != info->var.xres || var->yres != info->var.yres ||
+	    var->bits_per_pixel != info->var.bits_per_pixel ||
+	    (var->bits_per_pixel != 16 && var->bits_per_pixel != 32) ||
+	    stride != pitch * (var->bits_per_pixel / 8) ||
+	    info->var.yres_virtual < LCD_SPI_HEIGHT ||
+	    var->yoffset > info->var.yres_virtual - LCD_SPI_HEIGHT)
+		return;
+
+	bytes = stride * LCD_SPI_HEIGHT;
+	if (info->screen_size < bytes ||
+	    var->yoffset > (info->screen_size - bytes) / stride)
+		return;
+	offset = var->yoffset * stride;
+	frame = kvmalloc(bytes, GFP_KERNEL);
+	if (!frame) {
+		pr_warn_ratelimited("mtkfb: SPI frame allocation failed\n");
+		return;
+	}
+	memcpy_fromio(frame, info->screen_base + offset, bytes);
+	ret = spi_display_kickoff(frame, pitch, bytes, fmt);
+	kvfree(frame);
+	if (ret)
+		pr_warn_ratelimited("mtkfb: SPI kickoff failed: %d\n", ret);
+}
+#endif
+
 static int mtkfb_pan_display_impl(struct fb_var_screeninfo *var,
 				  struct fb_info *info)
 {
@@ -667,6 +712,9 @@ static int mtkfb_pan_display_impl(struct fb_var_screeninfo *var,
 	input->next_buff_idx = -1;
 	src_pitch = ALIGN_TO(var->xres, MTK_FB_ALIGNMENT);
 	input->src_pitch = src_pitch;
+#ifdef CONFIG_LCD_SPI_SURPPORT
+	mtkfb_spi_pan(info, var, src_pitch, input->src_fmt);
+#endif
 	input->ext_sel_layer = -1;
 
 	session_input->config_layer_num++;
